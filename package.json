@@ -1,0 +1,90 @@
+{
+  "name": "claude-accounts",
+  "displayName": "Claude Accounts",
+  "description": "Use multiple Claude Code accounts in VS Code. Pick an account per VS Code profile (via CLAUDE_CONFIG_DIR) or open a terminal with a chosen account.",
+  "version": "0.3.5",
+  "publisher": "local",
+  "icon": "media/icon.png",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "claudeAccounts.switch",
+        "title": "Claude Accounts: Switch Account (This VS Code Profile)"
+      },
+      {
+        "command": "claudeAccounts.add",
+        "title": "Claude Accounts: Add Account"
+      },
+      {
+        "command": "claudeAccounts.import",
+        "title": "Claude Accounts: Import Settings From Another Account"
+      },
+      {
+        "command": "claudeAccounts.remove",
+        "title": "Claude Accounts: Remove Account"
+      },
+      {
+        "command": "claudeAccounts.useDefault",
+        "title": "Claude Accounts: Use Default Account (This VS Code Profile)"
+      },
+      {
+        "command": "claudeAccounts.openTerminal",
+        "title": "Claude Accounts: Open Claude CLI Terminal with Account"
+      },
+      {
+        "command": "claudeAccounts.checkUpdates",
+        "title": "Claude Accounts: Check for Updates"
+      }
+    ],
+    "configuration": {
+      "title": "Claude Accounts",
+      "properties": {
+        "claudeAccounts.accounts": {
+          "type": "array",
+          "default": [],
+          "description": "Your saved accounts. Each needs a name and an absolute configDir (the folder used as CLAUDE_CONFIG_DIR).",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "configDir": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "configDir"
+            ]
+          }
+        },
+        "claudeAccounts.updateRepo": {
+          "type": "string",
+          "default": "sharathlingam/claude-switcher",
+          "description": "Public GitHub repo (owner/repo) whose latest Release holds the .vsix used for updates."
+        },
+        "claudeAccounts.checkUpdatesOnStartup": {
+          "type": "boolean",
+          "default": true,
+          "description": "Check for a newer release shortly after VS Code starts."
+        }
+      }
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sharathlingam/claude-switcher.git"
+  }
+}

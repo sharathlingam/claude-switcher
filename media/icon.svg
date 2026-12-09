@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#303645"/>
+      <stop offset="1" stop-color="#171A22"/>
+    </linearGradient>
+    <linearGradient id="warm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F09A74"/>
+      <stop offset="1" stop-color="#D4623F"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#bg)"/>
+  <g transform="translate(0,-12)">
+    <!-- back account -->
+    <circle cx="90" cy="92" r="28" fill="url(#warm)"/>
+    <path d="M38 172 C38 138 60 124 90 124 C120 124 142 138 142 172 Z" fill="url(#warm)"/>
+    <!-- front account -->
+    <circle cx="166" cy="104" r="32" fill="#F6ECE1" stroke="#1E222B" stroke-width="8" paint-order="stroke"/>
+    <path d="M108 190 C108 150 134 134 166 134 C198 134 224 150 224 190 Z" fill="#F6ECE1" stroke="#1E222B" stroke-width="8" stroke-linejoin="round" paint-order="stroke"/>
+  </g>
+  <!-- swap arrows -->
+  <g fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M70 202 H170 M158 191 L170 202 L158 213" stroke="#F09A74"/>
+    <path d="M186 228 H86 M98 217 L86 228 L98 239" stroke="#F6ECE1"/>
+  </g>
+</svg>
